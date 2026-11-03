@@ -10,17 +10,9 @@ import {
   User,
 } from "./types";
 
-// ---------------------------------------------------------------------------
-// Same function names and return shapes as the old mock, now calling the real
-// Express API. Pages and Server Actions keep working without changes.
-// ---------------------------------------------------------------------------
-
 interface RequestOptions {
   method?: "GET" | "POST" | "DELETE";
   body?: unknown;
-  // For data loaded by a page: an invalid session sends the user to the route
-  // that clears the cookie and goes to /login. Don't use this inside a
-  // try/catch (a Server Action's, for example): redirect() works by throwing.
   redirectOnUnauthorized?: boolean;
 }
 
@@ -138,7 +130,6 @@ export async function forgotPassword(email: string): Promise<AuthResult> {
 }
 
 // POST /auth/reset-password
-// POST /auth/reset-password
 export async function resetPassword(
   token: string,
   password: string,
@@ -164,10 +155,6 @@ export async function resetPassword(
 }
 
 // GET /auth/me
-// Accepts the response shapes an /auth/me endpoint commonly returns:
-//   { success, data: { user: {...} } }   (what the auth setup uses)
-//   { success, data: {...user fields} }
-//   { success, user: {...} }
 export async function getCurrentUser(): Promise<User> {
   const data = await request<{ user?: User } & Partial<User>>("/auth/me", {
     redirectOnUnauthorized: true,
@@ -249,7 +236,7 @@ export async function deleteDocument(
   return { success: true };
 }
 
-// GET /documents/:id/url (a temporary signed link, valid for about an hour)
+// GET /documents/:id/url
 export async function getDocumentFileUrl(id: string): Promise<{ url: string }> {
   const { url } = await request<{ url: string; expiresIn: number }>(
     `/documents/${encodeURIComponent(id)}/url`,

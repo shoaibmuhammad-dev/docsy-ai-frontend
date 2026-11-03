@@ -46,7 +46,7 @@ export function AppHeader({ user }: AppHeaderProps) {
             <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
               <FiFileText className="w-3.5 h-3.5" />
             </div>
-            <span className="font-bold tracking-tight">Chat with PDF</span>
+            <span className="font-bold tracking-tight">DocsyAI</span>
           </Link>
 
           <nav className="flex items-center gap-1">

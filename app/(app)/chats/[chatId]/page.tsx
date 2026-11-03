@@ -12,12 +12,12 @@ export async function generateMetadata({
   try {
     const { chat } = await getChat(chatId);
     return {
-      title: `${chat.title} · Chat with PDF`,
+      title: `${chat.title} · DocsyAI`,
       description: `Interactive AI chat with citations for ${chat.title}`,
     };
   } catch {
     return {
-      title: "Chat · Chat with PDF",
+      title: "Chat · DocsyAI",
     };
   }
 }

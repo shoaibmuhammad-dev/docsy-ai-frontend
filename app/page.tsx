@@ -1,9 +1,9 @@
 // Server Component
-import Link from 'next/link';
-import { hasValidSession } from '@/lib/session';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
-import { CitationPill } from '@/components/chat/CitationPill';
+import Link from "next/link";
+import { hasValidSession } from "@/lib/session";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { CitationPill } from "@/components/chat/CitationPill";
 import {
   FiFileText,
   FiArrowRight,
@@ -11,18 +11,18 @@ import {
   FiShield,
   FiTarget,
   FiCheck,
-} from 'react-icons/fi';
+} from "react-icons/fi";
 
 export const metadata = {
-  title: 'Chat with PDF · Intelligent document analysis with page citations',
+  title: "DocsyAI · Intelligent document analysis with page citations",
   description:
-    'Upload PDFs and chat with an AI assistant with clickable citation markers, split-screen PDF reader, and real-time streaming.',
+    "Upload PDFs and chat with an AI assistant with clickable citation markers, split-screen PDF reader, and real-time streaming.",
 };
 
 export default async function LandingPage() {
   const isAuthenticated = await hasValidSession();
-  const primaryHref = isAuthenticated ? '/documents' : '/signup';
-  const demoHref = isAuthenticated ? '/chats/chat-1' : '/login';
+  const primaryHref = isAuthenticated ? "/documents" : "/signup";
+  const demoHref = isAuthenticated ? "/chats/chat-1" : "/login";
 
   return (
     <div className="min-h-screen flex flex-col bg-zinc-50 text-zinc-900">
@@ -37,21 +37,33 @@ export default async function LandingPage() {
             <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
               <FiFileText className="w-3.5 h-3.5" />
             </div>
-            <span className="font-bold tracking-tight">Chat with PDF</span>
+            <span className="font-bold tracking-tight">DocsyAI</span>
           </Link>
 
           {/* Nav links */}
           <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-600">
-            <a href="#features" className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0">
+            <a
+              href="#features"
+              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
+            >
               Features
             </a>
-            <a href="#preview" className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0">
+            <a
+              href="#preview"
+              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
+            >
               Interactive Preview
             </a>
-            <a href="#security" className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0">
+            <a
+              href="#security"
+              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
+            >
               Privacy & Security
             </a>
-            <Link href={demoHref} className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0">
+            <Link
+              href={demoHref}
+              className="hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
+            >
               Live Demo
             </Link>
           </nav>
@@ -60,7 +72,11 @@ export default async function LandingPage() {
           <div className="flex items-center gap-3 shrink-0">
             {isAuthenticated ? (
               <Link href="/documents">
-                <Button variant="primary" size="sm" rightIcon={<FiArrowRight className="w-3.5 h-3.5" />}>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  rightIcon={<FiArrowRight className="w-3.5 h-3.5" />}
+                >
                   Go to Documents
                 </Button>
               </Link>
@@ -72,7 +88,11 @@ export default async function LandingPage() {
                   </Button>
                 </Link>
                 <Link href="/signup">
-                  <Button variant="primary" size="sm" rightIcon={<FiArrowRight className="w-3.5 h-3.5" />}>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    rightIcon={<FiArrowRight className="w-3.5 h-3.5" />}
+                  >
                     Get Started Free
                   </Button>
                 </Link>
@@ -94,7 +114,9 @@ export default async function LandingPage() {
         </h1>
 
         <p className="mt-5 text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed">
-          Upload research surveys, lease contracts, and dense reports. Ask plain-language questions and inspect answers with clickable citation pills that snap your PDF directly to the source.
+          Upload research surveys, lease contracts, and dense reports. Ask
+          plain-language questions and inspect answers with clickable citation
+          pills that snap your PDF directly to the source.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -138,7 +160,10 @@ export default async function LandingPage() {
       </section>
 
       {/* Static Preview Section (Built from real UI components) */}
-      <section id="preview" className="px-4 sm:px-6 pb-20 max-w-6xl mx-auto w-full">
+      <section
+        id="preview"
+        className="px-4 sm:px-6 pb-20 max-w-6xl mx-auto w-full"
+      >
         <div className="rounded-2xl border border-zinc-200 bg-white shadow-xl overflow-hidden">
           {/* Mock Window Header */}
           <div className="h-11 bg-zinc-100 border-b border-zinc-200 px-4 flex items-center justify-between text-xs text-zinc-500">
@@ -167,28 +192,61 @@ export default async function LandingPage() {
                 {/* User Bubble */}
                 <div className="flex justify-end">
                   <div className="max-w-md rounded-2xl rounded-tr-xs bg-indigo-600 text-white px-4 py-2.5 shadow-xs text-xs sm:text-sm">
-                    What are the key breakthroughs in linear attention mechanisms discussed in Section 3?
+                    What are the key breakthroughs in linear attention
+                    mechanisms discussed in Section 3?
                   </div>
                 </div>
 
                 {/* Assistant Bubble */}
                 <div className="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 shadow-xs text-xs sm:text-sm text-zinc-800 space-y-3">
                   <p className="leading-relaxed">
-                    Section 3 highlights sub-quadratic variants that mitigate the traditional memory bottleneck{' '}
-                    <CitationPill index={1} citation={{ index: 1, docId: 'doc-1', chunkId: '1', page: 7 }} />.
+                    Section 3 highlights sub-quadratic variants that mitigate
+                    the traditional memory bottleneck{" "}
+                    <CitationPill
+                      index={1}
+                      citation={{
+                        index: 1,
+                        docId: "doc-1",
+                        chunkId: "1",
+                        page: 7,
+                      }}
+                    />
+                    .
                   </p>
                   <ul className="list-disc pl-5 space-y-1 text-xs">
                     <li>
-                      <strong>State Space Model Hybrids</strong>: Combining structured matrices with selective gating{' '}
-                      <CitationPill index={1} citation={{ index: 1, docId: 'doc-1', chunkId: '1', page: 7 }} />.
+                      <strong>State Space Model Hybrids</strong>: Combining
+                      structured matrices with selective gating{" "}
+                      <CitationPill
+                        index={1}
+                        citation={{
+                          index: 1,
+                          docId: "doc-1",
+                          chunkId: "1",
+                          page: 7,
+                        }}
+                      />
+                      .
                     </li>
                     <li>
-                      <strong>Hardware-Aware Chunking</strong>: Block-diagonal computations directly on GPU SRAM{' '}
-                      <CitationPill index={2} citation={{ index: 2, docId: 'doc-1', chunkId: '2', page: 9 }} />.
+                      <strong>Hardware-Aware Chunking</strong>: Block-diagonal
+                      computations directly on GPU SRAM{" "}
+                      <CitationPill
+                        index={2}
+                        citation={{
+                          index: 2,
+                          docId: "doc-1",
+                          chunkId: "2",
+                          page: 9,
+                        }}
+                      />
+                      .
                     </li>
                   </ul>
                   <div className="pt-2 border-t border-zinc-100 flex items-center gap-2 flex-wrap text-xs text-zinc-500">
-                    <span className="text-[11px] font-semibold text-zinc-400 uppercase">Sources:</span>
+                    <span className="text-[11px] font-semibold text-zinc-400 uppercase">
+                      Sources:
+                    </span>
                     <span className="px-2 py-0.5 bg-zinc-100 text-zinc-700 rounded-lg border border-zinc-200">
                       [1] Page 7
                     </span>
@@ -215,7 +273,9 @@ export default async function LandingPage() {
                   <span className="text-[10px] font-bold text-indigo-700 uppercase">
                     Cited Page 7
                   </span>
-                  <span className="text-[10px] text-zinc-400">Section 3.1 Linear Attention</span>
+                  <span className="text-[10px] text-zinc-400">
+                    Section 3.1 Linear Attention
+                  </span>
                 </div>
                 <div className="space-y-2">
                   <div className="h-3 w-3/4 bg-zinc-800 rounded" />
@@ -239,14 +299,18 @@ export default async function LandingPage() {
       </section>
 
       {/* Feature Cards Section */}
-      <section id="features" className="py-16 px-4 sm:px-6 bg-white border-y border-zinc-200">
+      <section
+        id="features"
+        className="py-16 px-4 sm:px-6 bg-white border-y border-zinc-200"
+      >
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center max-w-xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
               Engineered for precision and document transparency
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-zinc-500">
-              No hallucinations left unchecked. Trace every synthesized word to the original source page.
+              No hallucinations left unchecked. Trace every synthesized word to
+              the original source page.
             </p>
           </div>
 
@@ -260,7 +324,9 @@ export default async function LandingPage() {
                 Ask in plain language
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Zero prompt engineering needed. Query complex terminology, ask for quantitative comparisons, or request concise bullet summaries from dense 100-page documents.
+                Zero prompt engineering needed. Query complex terminology, ask
+                for quantitative comparisons, or request concise bullet
+                summaries from dense 100-page documents.
               </p>
             </Card>
 
@@ -273,12 +339,17 @@ export default async function LandingPage() {
                 Answers with page citations
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Interactive citation pills in markdown answers jump directly to cited pages. The split-screen PDF reader pulses and highlights exact target pages automatically.
+                Interactive citation pills in markdown answers jump directly to
+                cited pages. The split-screen PDF reader pulses and highlights
+                exact target pages automatically.
               </p>
             </Card>
 
             {/* Feature 3 */}
-            <Card id="security" className="p-6 space-y-4 shadow-xs hover:border-zinc-300 transition-colors">
+            <Card
+              id="security"
+              className="p-6 space-y-4 shadow-xs hover:border-zinc-300 transition-colors"
+            >
               <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center">
                 <FiShield className="w-5 h-5" />
               </div>
@@ -286,7 +357,9 @@ export default async function LandingPage() {
                 Private & secure
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Your contracts, resumes, and proprietary filings are isolated to your authenticated account. Files are never used for public model training.
+                Your contracts, resumes, and proprietary filings are isolated to
+                your authenticated account. Files are never used for public
+                model training.
               </p>
             </Card>
           </div>
@@ -300,24 +373,35 @@ export default async function LandingPage() {
             <div className="w-5 h-5 rounded-md bg-indigo-600 flex items-center justify-center text-white text-[10px]">
               <FiFileText className="w-3 h-3" />
             </div>
-            <span>Chat with PDF</span>
-            <span className="text-zinc-400 font-normal">· Clean document intelligence</span>
+            <span>DocsyAI</span>
+            <span className="text-zinc-400 font-normal">
+              · Clean document intelligence
+            </span>
           </div>
 
           <div className="flex items-center gap-6">
-            <Link href="/login" className="hover:text-zinc-900 transition-colors">
+            <Link
+              href="/login"
+              className="hover:text-zinc-900 transition-colors"
+            >
               Sign In
             </Link>
-            <Link href="/signup" className="hover:text-zinc-900 transition-colors">
+            <Link
+              href="/signup"
+              className="hover:text-zinc-900 transition-colors"
+            >
               Register
             </Link>
-            <Link href={demoHref} className="hover:text-zinc-900 transition-colors">
+            <Link
+              href={demoHref}
+              className="hover:text-zinc-900 transition-colors"
+            >
               Live Demo
             </Link>
           </div>
 
           <div className="text-zinc-400">
-            &copy; {new Date().getFullYear()} Chat with PDF. All rights reserved.
+            &copy; {new Date().getFullYear()} DocsyAI. All rights reserved.
           </div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-# Chat with PDF
+# DocsyAI
 
 A production-grade Next.js App Router application for uploading PDFs and chatting with documents using streaming markdown answers, verified page-level clickable citations, and a synchronized PDF reading panel.
 
@@ -90,7 +90,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser.
 Every mock call is isolated and labeled with the exact REST endpoint it replaces. Below are the specific files to update:
 
 ### 1. Data Access Layer (`lib/api.ts`)
+
 Replace the in-memory `globalThis` store in `lib/api.ts` with calls to your backend:
+
 - `signup()` &rarr; `POST /auth/signup`
 - `login()` &rarr; `POST /auth/login`
 - `getCurrentUser()` &rarr; `GET /auth/me`
@@ -105,10 +107,13 @@ Replace the in-memory `globalThis` store in `lib/api.ts` with calls to your back
 - `deleteChat(id)` &rarr; `DELETE /chats/:id`
 
 ### 2. Streaming Route Handler (`app/api/chats/[chatId]/messages/route.ts`)
+
 Replace the simulated word-delay generator with your real LLM / RAG streaming endpoint (e.g. proxying to your backend or embedding pipeline). Forward the `ReadableStream` chunks with `event: token` and `event: done`.
 
 ### 3. PDF Viewer (`components/pdf/PdfViewer.tsx`)
+
 As documented in the file comment (`// REPLACE INTERNALS WITH react-pdf, KEEP THIS PROPS CONTRACT`), keep the exact props contract:
+
 ```typescript
 interface PdfViewerProps {
   fileUrl: string;
@@ -118,8 +123,11 @@ interface PdfViewerProps {
   onPageChange: (page: number) => void;
 }
 ```
+
 Replace the simulated A4 page rectangles with `<Document file={fileUrl}>` and `<Page pageNumber={...}>` from `react-pdf` or your preferred WebViewer canvas.
 
 ### 4. Authentication Session (`lib/session.ts` and `app/actions/auth.ts`)
+
 Replace the plain `"mock-token"` cookie with your real JWT/session token or OAuth session validation.
+
 # docsy-ai-frontend

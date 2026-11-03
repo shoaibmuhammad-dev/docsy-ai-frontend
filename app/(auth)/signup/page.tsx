@@ -1,19 +1,19 @@
 // Server Component
-import { redirect } from 'next/navigation';
-import Link from 'next/link';
-import { hasValidSession } from '@/lib/session';
-import { SignupForm } from '@/components/auth/SignupForm';
-import { Card } from '@/components/ui/Card';
-import { FiFileText } from 'react-icons/fi';
+import { redirect } from "next/navigation";
+import Link from "next/link";
+import { hasValidSession } from "@/lib/session";
+import { SignupForm } from "@/components/auth/SignupForm";
+import { Card } from "@/components/ui/Card";
+import { FiFileText } from "react-icons/fi";
 
 export const metadata = {
-  title: 'Sign up · Chat with PDF',
-  description: 'Create your free Chat with PDF account',
+  title: "Sign up · DocsyAI",
+  description: "Create your free DocsyAI account",
 };
 
 export default async function SignupPage() {
   if (await hasValidSession()) {
-    redirect('/documents');
+    redirect("/documents");
   }
 
   return (
@@ -28,7 +28,7 @@ export default async function SignupPage() {
             <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-xs">
               <FiFileText className="w-4 h-4" />
             </div>
-            <span>Chat with PDF</span>
+            <span>DocsyAI</span>
           </Link>
           <h1 className="text-xl font-bold text-zinc-900 mt-4">
             Create your account

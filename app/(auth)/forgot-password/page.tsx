@@ -7,8 +7,8 @@ import { Card } from "@/components/ui/Card";
 import { FiFileText } from "react-icons/fi";
 
 export const metadata = {
-  title: "Forgot Password · Chat with PDF",
-  description: "Request a password reset link for your Chat with PDF account",
+  title: "Forgot Password · DocsyAI",
+  description: "Request a password reset link for your DocsyAI account",
 };
 
 export default async function ForgotPasswordPage() {
@@ -28,7 +28,7 @@ export default async function ForgotPasswordPage() {
             <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-xs">
               <FiFileText className="w-4 h-4" />
             </div>
-            <span>Chat with PDF</span>
+            <span>DocsyAI</span>
           </Link>
           <h1 className="text-xl font-bold text-zinc-900 mt-4">
             Reset your password

@@ -1,5 +1,5 @@
 {
-  "name": "Chat with PDF",
+  "name": "DocsyAI",
   "description": "Upload PDFs and chat with an AI assistant with clickable citation markers, split-screen PDF reader, and real-time streaming.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

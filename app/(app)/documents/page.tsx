@@ -3,7 +3,7 @@ import { listDocuments } from "@/lib/api";
 import { DocumentsWorkspace } from "@/components/documents/DocumentsWorkspace";
 
 export const metadata = {
-  title: "Documents · Chat with PDF",
+  title: "Documents · DocsyAI",
   description: "Manage and chat with uploaded PDF documents",
 };
 
