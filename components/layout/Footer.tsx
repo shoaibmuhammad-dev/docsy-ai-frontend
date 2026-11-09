@@ -16,7 +16,7 @@ const Footer = ({ demoHref }: { demoHref: string }) => {
           </span>
         </div>
 
-        <div className="flex items-center gap-6">
+        {/* <div className="flex items-center gap-6">
           <Link href="/login" className="hover:text-zinc-900 transition-colors">
             Sign In
           </Link>
@@ -32,7 +32,7 @@ const Footer = ({ demoHref }: { demoHref: string }) => {
           >
             Live Demo
           </Link>
-        </div>
+        </div> */}
 
         <div className="text-zinc-400">
           &copy; {new Date().getFullYear()} DocsyAI. All rights reserved.
