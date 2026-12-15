@@ -140,9 +140,7 @@ export function PdfDocumentView({
 
   const handleLoadSuccess = async (pdf: {
     numPages: number;
-    getPage: (
-      n: number,
-    ) => Promise<{
+    getPage: (n: number) => Promise<{
       getViewport: (o: { scale: number }) => { width: number; height: number };
     }>;
   }) => {

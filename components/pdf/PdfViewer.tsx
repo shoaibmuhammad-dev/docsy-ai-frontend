@@ -1,4 +1,3 @@
-// Client Component (client-only wrapper: react-pdf needs the browser, so it is never rendered on the server)
 "use client";
 
 import dynamic from "next/dynamic";
