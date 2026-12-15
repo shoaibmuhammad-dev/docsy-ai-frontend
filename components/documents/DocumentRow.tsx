@@ -19,6 +19,8 @@ import {
   FiCheck,
 } from "react-icons/fi";
 import { useOpenChat } from "@/hooks/useOpenChat";
+import { Spinner } from "../ui/Spinner";
+import { div } from "motion/react-client";
 
 interface DocumentRowProps {
   document: PdfDocument;
@@ -140,8 +142,10 @@ export function DocumentRow({
               variant="primary"
               size="sm"
               onClick={() => openChat([doc.id])}
-              isLoading={isStartingChat}
-              leftIcon={<FiMessageSquare className="w-3.5 h-3.5" />}
+              isLoading={isOpening || isStartingChat}
+              leftIcon={
+                isOpening ? null : <FiMessageSquare className="w-3.5 h-3.5" />
+              }
             >
               Chat
             </Button>

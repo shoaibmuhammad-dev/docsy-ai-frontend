@@ -78,7 +78,7 @@ export function NewChatModal({
       isOpen={isOpen}
       onClose={onClose}
       title="Start a new chat"
-      description="Select 1 to 5 ready documents to cross-reference and ask questions."
+      description={`Select ${selectedDocIds?.length} to ${readyDocs?.length} ready documents to cross-reference and ask questions.`}
       maxWidth="md"
     >
       <div className="space-y-4">
@@ -142,7 +142,7 @@ export function NewChatModal({
         {/* Footer controls */}
         <div className="flex items-center justify-between pt-3 border-t border-zinc-100">
           <span className="text-xs text-zinc-500">
-            {selectedDocIds.length} of 5 selected
+            {selectedDocIds?.length} of {readyDocs?.length} selected
           </span>
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" onClick={onClose}>
